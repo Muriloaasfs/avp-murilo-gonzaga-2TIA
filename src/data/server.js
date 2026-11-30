@@ -1,9 +1,9 @@
 import "dotenv/config";
 import express from "express";
 import swaggerUi from "swagger-ui-express";
-import racasRouter from "../routes/racas.js";
-import swaggerSpec from "./src/data/raças.js";
-import prisma from "../prisma/client.js"; 
+import racasRouter from "./routes/racas.js";
+import swaggerSpec from "./config/swagger.js";
+import prisma from "./config/prisma.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -31,5 +31,3 @@ try {
 
   process.exitCode = -1;
 }
-
-
