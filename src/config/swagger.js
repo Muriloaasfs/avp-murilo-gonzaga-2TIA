@@ -8,7 +8,10 @@ const options = {
       version: "1.0.0",
       description: "API escolar para consultar e cadastrar raças de gatos."
     },
-    tags: [{ name: "Raças de Gatos", description: "Operações com raças de gatos" }],
+    tags: [
+      { name: "Raças de Gatos", description: "Operações com raças de gatos" },
+      { name: "Autenticação", description: "Cadastro e login de usuários" }
+    ],
     components: {
       securitySchemes: {
         bearerAuth: {
@@ -29,7 +32,7 @@ const options = {
             temperamento: { type: "string", example: "Calmo e carinhoso" },
             pelagem: { type: "string", example: "Longa" },
             tamanho: { type: "string", example: "Médio" },
-            expectativaVidaAnos: { type: "string", example: "12 a 17 anos" }
+            expectativaVidaAnos: { type: "integer", minimum: 1, example: 15 }
           }
         },
         NovaRaca: {
@@ -42,7 +45,7 @@ const options = {
             temperamento: { type: "string", example: "Sociável e ativo" },
             pelagem: { type: "string", example: "Curta" },
             tamanho: { type: "string", example: "Médio" },
-            expectativaVidaAnos: { type: "string", example: "15 a 20 anos" }
+            expectativaVidaAnos: { type: "integer", minimum: 1, example: 18 }
           }
         },
         AtualizacaoRaca: {
@@ -54,7 +57,33 @@ const options = {
             temperamento: { type: "string", example: "Muito carinhoso" },
             pelagem: { type: "string", example: "Curta" },
             tamanho: { type: "string", example: "Médio" },
-            expectativaVidaAnos: { type: "string", example: "15 a 20 anos" }
+            expectativaVidaAnos: { type: "integer", minimum: 1, example: 18 }
+          }
+        },
+        NovoUsuario: {
+          type: "object",
+          additionalProperties: false,
+          required: ["nome", "email", "senha"],
+          properties: {
+            nome: { type: "string", example: "Murilo" },
+            email: { type: "string", format: "email", example: "murilo@example.com" },
+            senha: { type: "string", minLength: 6, example: "senha123" }
+          }
+        },
+        LoginUsuario: {
+          type: "object",
+          additionalProperties: false,
+          required: ["email", "senha"],
+          properties: {
+            email: { type: "string", format: "email", example: "murilo@example.com" },
+            senha: { type: "string", example: "senha123" }
+          }
+        },
+        Token: {
+          type: "object",
+          required: ["token"],
+          properties: {
+            token: { type: "string", example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9" }
           }
         }
       }

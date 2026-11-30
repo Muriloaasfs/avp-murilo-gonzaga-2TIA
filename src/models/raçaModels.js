@@ -1,21 +1,14 @@
-//importar prisma client
-import prisma from "../prisma/client.js";
+import prisma from "../config/prisma.js";
 
-export function criar({ nome, origem, personalidade, raça, tempo_de_vida,}) {
-  return prisma.raça.create({
-    data: {
-      nome,
-      origem,
-      personalidade,
-      raça,
-      tempo_de_vida,
-    },
+export function criar(dados) {
+  return prisma.raca.create({
+    data: dados,
   });
 }
 
 
 export function listarTudo() {
-    return prisma.raça.findMany({
+    return prisma.raca.findMany({
         orderBy: {
             id:"asc"
         }
@@ -23,32 +16,26 @@ export function listarTudo() {
 }
 
 export function buscarPorId(id) {
-    return prisma.raça.findUnique({
+    return prisma.raca.findUnique({
         where: {
-            id: Number(id)
+            id
         }
     });
 }
 
-export function atualizar(id, { nome, origem, personalidade, raça, tempo_de_vida }) {
-    return prisma.raça.update({
+export function atualizar(id, dados) {
+    return prisma.raca.update({
         where: {
-            id: Number(id)
+            id
         },
-        data: {
-            nome,
-            origem,
-            personalidade,
-            raça,
-            tempo_de_vida
-        }
+        data: dados
     });
 }
 
 export function deletar(id) {
-    return prisma.raça.delete({
+    return prisma.raca.delete({
         where: {
-            id: Number(id)
+            id
         }
     });
 }
